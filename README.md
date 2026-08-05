@@ -6,6 +6,27 @@ The default path uses direct Gmail ingestion and deliberately excludes Telegram,
 
 Start with [configuration](docs/configuration.md). To support another issuer or email layout, follow [adding a bank](docs/adding-a-bank.md). Scheduling and the optional aggregate-insight agent are covered in [Hermes integration](docs/hermes.md).
 
+## Why use this instead of an online spend analyser?
+
+Financial data is unusually revealing: merchants can expose health, travel, relationships, location, subscriptions, income patterns, and daily routines. A hosted analyser may offer an easier onboarding experience, but it can also introduce another organization, database, employee-access boundary, retention policy, analytics stack, and breach surface between you and your statements.
+
+Private Spend Auditor is for people who prefer local custody and auditability over seamless cloud convenience:
+
+| Concern | Private Spend Auditor | Typical hosted analyser |
+|---|---|---|
+| Financial records | Encrypted in a database on your machine | Uploaded to or synchronized through provider infrastructure |
+| Statement passwords | Entered locally and stored in the OS Keychain | Handling depends on the provider |
+| Parsing | Deterministic local parsers that fail closed | Usually opaque server-side processing |
+| AI | Off by default; optional Ollama stays on loopback | Commonly processed by a hosted model or service |
+| Mail integration | Direct Gmail API with your own OAuth client; no mailbox intermediary | May add an aggregation or integration vendor |
+| Telemetry | None by default | Depends on product policy and configuration |
+| Portability | SQLite, HTML, JSON, and open source code | Export and retention depend on the service |
+| Verification | Parsers, filters, schemas, and tests are inspectable | Implementation is generally not inspectable |
+
+This is a tradeoff, not a claim that every hosted product is unsafe. Local-first software requires setup, your computer must run scheduled jobs, and you are responsible for backups and OS security. In exchange, the default architecture avoids giving a new third party your transaction history.
+
+The precise claim is **“no additional third party receives your financial data by default,”** not “the data has never touched a cloud.” Gmail already stores statement emails, and Gmail OAuth grants mailbox-wide read access because Google does not provide sender-scoped authorization. The application narrows access locally with exact sender, subject, and attachment rules.
+
 ## Current capabilities
 
 - Imports UTF-8 text/CSV/HTML statements and text-based PDFs.
@@ -220,11 +241,28 @@ CSV files require `date`, `description`, and `amount` columns. Optional columns 
 
 ## Privacy boundary
 
+- By default, no statement text, transaction row, merchant, amount, card alias, report, or database payload is sent to a new third party.
 - SQLite exposes file hashes, row relationships, and timestamps; statement and transaction payloads are encrypted with authenticated encryption.
 - Raw files are read in place and are never copied or decrypted to a temporary file by the application.
-- PDF passwords, OAuth tokens, and future reminder credentials must live in the OS keychain.
+- On macOS, PDF passwords, OAuth tokens, the database encryption key, and reminder credentials live in Keychain; other systems should supply equivalent OS-managed secrets.
 - Logs and CLI output contain counts and validation outcomes, not transaction descriptions.
-- Local notifications will be the default. Future Telegram/calendar adapters will receive only a generic reminder label and date.
+- Reports are self-contained local HTML with no external fonts, analytics, scripts, or network requests.
+- Local notifications contain generic status only. Telegram and hosted-calendar delivery are not enabled by default.
+- Optional Ollama calls use only `127.0.0.1`. Optional hosted Hermes insights are a separate, explicit privacy mode: the configured provider receives the documented aggregate context, never raw PDFs, email bodies, identifiers, or individual transaction rows.
+
+### Default data flow
+
+```text
+Gmail ──read-only OAuth──> exact local filters ──> local parser
+                                                   │
+                                                   ▼
+OS Keychain ──encryption key/passwords──> encrypted SQLite
+                                                   │
+                                                   ▼
+                                    self-contained local dashboards
+```
+
+There is no application server, shared transaction database, Composio account, advertising SDK, product analytics endpoint, or cloud-model call in the default path.
 
 ## Weekly incremental scheduling
 
