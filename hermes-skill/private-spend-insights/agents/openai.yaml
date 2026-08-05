@@ -1,0 +1,4 @@
+interface:
+  display_name: "Private Spend Insights"
+  short_description: "Generate grounded weekly spending insights"
+  default_prompt: "Use $private-spend-insights to refresh and analyze my local spend dashboards."

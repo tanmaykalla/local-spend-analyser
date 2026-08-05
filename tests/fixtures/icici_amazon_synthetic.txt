@@ -1,0 +1,28 @@
+[[PAGE 1]]
+Amazon Pay ICICI Bank Credit Card Statement
+PAYMENT DUE DATE
+STATEMENT DATE
+Total Amount due
+Minimum Amount due
+Interest information
+=
+ Others-100%
+100%
+Á250.00
+Á5,000.00
+SPENDS OVERVIEW
+July 12, 2026
+July 30, 2026
+Date SerNo. Transaction Details Reward
+Points
+Intl.#
+amount
+Amount (inÁ)
+23/06/2026000001BBPS Payment received 0 1,000.00 CR
+28/06/2026000002SYNTHETIC AMAZON MERCHANT BANGALORE
+IN
+50 2,500.00
+09/07/2026000003SYNTHETIC FOREIGN STORE US* 10 12.50 USD 1,100.00
+# International Spends
+ICICI Bank Credit Card GST Number: 00SYNTHETIC
+Statement period : June 13, 2026 to July 12, 2026

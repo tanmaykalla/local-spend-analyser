@@ -1,0 +1,13 @@
+Issuer: Example Bank
+Statement Period: 01 Jul 2026 - 31 Jul 2026
+Payment Due Date: 18 Aug 2026
+Total Amount Due: INR 5,374.00
+Minimum Amount Due: INR 268.70
+Currency: INR
+
+01 Jul 2026 | WWW SWIGGY IN | INR 549.00 | DR
+04 Jul 2026 | UBER INDIA SYSTEMS | INR 325.00 | DR
+07 Jul 2026 | ACME BOOK STORE | INR 1,500.00 | DR
+14 Jul 2026 | NETFLIX.COM | INR 649.00 | DR
+20 Jul 2026 | AIR INDIA | INR 2,700.00 | DR
+24 Jul 2026 | REFUND ACME BOOK STORE | INR 349.00 | CR

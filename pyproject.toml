@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "private-spend-auditor"
+version = "0.1.0"
+description = "A local-first credit-card statement importer and spend auditor"
+requires-python = ">=3.10"
+dependencies = [
+  "cryptography>=41",
+  "fastapi>=0.115",
+  "google-api-python-client>=2.140",
+  "google-auth-oauthlib>=1.2",
+  "python-multipart>=0.0.9",
+  "pypdf>=4",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+spend-tracker = "spend_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,18 @@
+SYNTHETIC CUSTOMER
+SYNTHETIC ADDRESS
+PAYMENT SUMMARY
+Total Payment Due Minimum Payment Due Statement Period Payment Due Date Statement Generation Date
+20/06/2026 - 18/07/2026 07/08/2026 18/07/20261,100.00   Dr 100.00   Dr
+Credit Card Number Credit Limit Available Credit Limit Available Cash Limit
+000000******0000 100,000.00 98,900.00 10,000.00
+Previous Balance - Payments - Credits + Purchase + Cash Advance + Other Debit&Charges =Total Payment Due
+10,000.00  Dr 10,000.00 0.00 1,000.00 0.00 100.00 1,100.00   Dr
+Account Summary
+DATE TRANSACTION DETAILS MERCHANT CATEGORY AMOUNT (Rs.)
+Card No: 000000******0000 Name SYNTHETIC CUSTOMER
+29/06/2026 BBPS PAYMENT RECEIVED - SYNTHETIC_REFERENCE 10,000.00 Cr
+08/07/2026 SYNTHETIC SOFTWARE SUBSCRIPTION ( USD 10.00 ) RETAIL STORES 1,000.00 Dr
+10/07/2026 GST 18.00 Dr
+10/07/2026 FOREIGN CURRENCY TRANSACTION FEE 82.00 Dr
+**** End of Statement ****
+Axis Bank ATLAS Credit Card

@@ -1,0 +1,16 @@
+{
+  "cards": {
+    "axis-atlas": {
+      "verified": false,
+      "forex_markup_percent": 0.0,
+      "foreign_reward_percent": 0.0,
+      "notes": "Replace these example values with current terms you have verified."
+    },
+    "hdfc-swiggy": {
+      "verified": false,
+      "forex_markup_percent": 0.0,
+      "foreign_reward_percent": 0.0,
+      "notes": "Do not rely on zero placeholders for recommendations."
+    }
+  }
+}
